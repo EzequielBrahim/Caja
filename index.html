@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Caja efectivo</title><meta name="theme-color" content="#0d1017">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{color-scheme:dark;--bg:#0d1017;--card:#171c26;--ink:#e8ebf2;--mut:#8d96aa;--line:#2b3242;--pri:#4c8dff;--ing:#34c77b;--egr:#ff6b60;--soft:#222a38;--selbg:#1b2f55}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -258,6 +262,7 @@ function renderExp(){
 
 function render(){ renderBar(); renderPanel(); renderCargar(); renderHist(); renderExp(); }
 render();
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 </script>
 </body>
 </html>
